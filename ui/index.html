@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S2P Converter | Selenium to Playwright</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            B.L.A.S.T. <span>S2P Converter</span>
+        </div>
+        <div class="header-actions">
+            <span id="ollama-status" class="status-indicator">Connecting to Ollama...</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="editor-container">
+            <div class="editor-header">
+                <div class="editor-title">Source Input</div>
+                <div class="editor-lang">Selenium Java</div>
+            </div>
+            <textarea id="input-code" placeholder="Paste your Selenium Java / TestNG code here..."></textarea>
+        </div>
+
+        <div class="controls">
+            <div class="card">
+                <label class="label">Target Engine</label>
+                <select id="model-select">
+                    <option value="gemma3:1b">Gemma 3: 1B</option>
+                    <option value="deepseek-r1:8b">DeepSeek R1: 8B</option>
+                </select>
+            </div>
+
+            <div class="card">
+                <label class="label">Output Language</label>
+                <select id="lang-select">
+                    <option value="typescript">TypeScript</option>
+                    <option value="javascript">JavaScript</option>
+                </select>
+            </div>
+
+            <div class="card">
+                <label class="label">Output Options</label>
+                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <label style="font-size: 0.8rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <input type="checkbox" checked id="pom-support" style="width: auto;"> Page Objects
+                    </label>
+                </div>
+            </div>
+
+            <button id="convert-btn" class="btn-convert">
+                <span class="btn-text">CONVERT</span>
+                <div class="loader" id="loader"></div>
+            </button>
+        </div>
+
+        <div class="editor-container">
+            <div class="editor-header">
+                <div class="editor-title">Generated Output</div>
+                <div id="output-lang-badge" class="editor-lang">Playwright TS</div>
+            </div>
+            <textarea id="output-code" readonly placeholder="Converted code will appear here..."></textarea>
+            <div class="editor-footer" style="padding: 0.5rem; display: flex; justify-content: flex-end; gap: 0.5rem; border-top: 1px solid var(--border-color);">
+                <button id="copy-btn" style="background: transparent; border: 1px solid var(--border-color); color: var(--text-dim); padding: 0.3rem 0.6rem; border-radius: 4px; font-size: 0.75rem; cursor: pointer;">Copy</button>
+                <button id="download-btn" style="background: transparent; border: 1px solid var(--border-color); color: var(--text-dim); padding: 0.3rem 0.6rem; border-radius: 4px; font-size: 0.75rem; cursor: pointer;">Download</button>
+            </div>
+        </div>
+    </main>
+
+    <div class="status-bar">
+        <div id="status-message">Ready for conversion</div>
+        <div id="time-elapsed"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
